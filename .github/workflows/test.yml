@@ -6,14 +6,14 @@ permissions:
 jobs:
   test:
     name: ${{ matrix.name }}
-    runs-on: ${{ matrix.on }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: Windows, on: windows-latest, start: cmd //c start.bat }
-          - { name: Linux, on: ubuntu-latest, start: npm start }
+          - { name: Windows, os: windows-latest, start: cmd //c start.bat }
+          - { name: Linux, os: ubuntu-latest, start: npm start }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

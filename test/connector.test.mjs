@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +12,7 @@ const HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'eyebright-claude-'));
 process.env.EYEBRIGHT_HOME = HOME;
 const { addLibrary, addPicture, addCollection, label, labels, picture, unlabel } = await import('../server/pictures.mjs');
 const { mediaFile } = await import('../server/home.mjs');
+const { db } = await import('../server/db.mjs');
 const { png } = await import('../brand/png.mjs');
 const { Pix } = await import('../web/js/pixels.js');
 
@@ -30,7 +32,7 @@ before(() => {
   lines = readline.createInterface({ input: child.stdout });
   lines.on('line', (l) => { const m = JSON.parse(l); waiting.get(m.id)?.(m); });
 });
-after(() => { child.kill(); fs.rmSync(HOME, { recursive: true, force: true }); });
+after(async () => { child.kill(); await once(child, 'exit'); db.close(); fs.rmSync(HOME, { recursive: true, force: true }); });
 
 test('it introduces itself and lists its tools', async () => {
   const { result } = await ask('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });

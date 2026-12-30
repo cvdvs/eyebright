@@ -7,6 +7,7 @@ import http from 'node:http';
 
 process.env.EYEBRIGHT_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'eyebright-test-'));
 const { server } = await import('../server/index.mjs');
+const { db } = await import('../server/db.mjs');
 const { png } = await import('../brand/png.mjs');
 const { Pix } = await import('../web/js/pixels.js');
 
@@ -23,7 +24,7 @@ before(async () => {
   at = `http://127.0.0.1:${server.address().port}`;
   lib = (await api('POST', '/libraries', { name: 'Test' })).id;
 });
-after(() => { server.close(); server.closeAllConnections(); fs.rmSync(process.env.EYEBRIGHT_HOME, { recursive: true, force: true }); });
+after(() => { server.close(); server.closeAllConnections(); db.close(); fs.rmSync(process.env.EYEBRIGHT_HOME, { recursive: true, force: true }); });
 
 test('a picture is saved once, with its file', async () => {
   const s = await upload('rose');

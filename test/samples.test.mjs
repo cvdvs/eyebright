@@ -7,9 +7,10 @@ import path from 'node:path';
 const HOME = process.env.EYEBRIGHT_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'eyebright-samples-'));
 const { answerTo, dropSamples, loadSamples, sampleLibrary } = await import('../server/samples.mjs');
 const { taxonomy } = await import('../server/taxonomy.mjs');
+const { db } = await import('../server/db.mjs');
 const { addLibrary, addPicture, briefs, collections, guide, libraries, picture, pictures, removeLibrary, saveBrief } = await import('../server/pictures.mjs');
 const media = () => fs.readdirSync(path.join(HOME, 'media'));
-after(() => fs.rmSync(HOME, { recursive: true, force: true }));
+after(() => { db.close(); fs.rmSync(HOME, { recursive: true, force: true }); }); // Windows won't delete an open file
 
 test('the samples come labeled, with a few left to practice on', () => {
   const lib = loadSamples(), all = pictures({ library: lib.id }), first = picture(all.items[0].id);
