@@ -1,0 +1,28 @@
+# Every change is tested on Windows and Linux, and then opened the way a person would open it.
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, on: windows-latest, start: cmd //c start.bat }
+          - { name: Linux, on: ubuntu-latest, start: npm start }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Open Eyebright
+        shell: bash
+        run: |
+          ${{ matrix.start }} > opened.log 2>&1 &
+          curl -fsS --retry 30 --retry-delay 1 --retry-connrefused http://localhost:4747/api/home | grep -o '"name":"My library"'
+          cat opened.log
