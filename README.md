@@ -1,4 +1,4 @@
-# Eyebright
+![Eyebright. Save a picture. Find out how it works.](docs/header.png)
 
 A home for the pictures you learn from. Save one, answer a few questions about it, and Eyebright shows you how it works: ninety techniques, each explained in plain words and drawn with the same egg. When a brief comes in, you can look up which of your own pictures already do what it needs.
 
@@ -9,7 +9,7 @@ It runs on your own computer, in your browser. There is no account, and nothing 
 ## Try it
 
 1. Get [Node](https://nodejs.org), version 24 or newer.
-2. Download this repository (Code, then Download ZIP) and unzip it, or clone it.
+2. [Download Eyebright](https://github.com/cvdvs/eyebright/archive/refs/heads/main.zip) and unzip it, or clone this repository.
 3. Open a terminal in that folder and type:
 
 ```bash
@@ -28,17 +28,21 @@ To see the samples without touching your own library, run `npm run demo`. It kee
 
 ## What it does
 
+**It asks, you point.** You don't have to know ninety names. It asks what the picture made you do, then what it did that with, and a few techniques are left to choose from. At the end you name the thing that does the work. Not sure? Press `S` to squint. The picture turns into a few big blocks, and what is left is usually what carries it.
+
+![A square full of gray umbrellas and one red one. Squinting leaves a red block, three answers lead to the technique, and its page opens](docs/label.gif)
+
 **It explains the picture next to the picture.** On the left, what it is: notes, colors, tags, where it came from. On the right, how it works: why the technique does what it does, when to use it, when it fails, and what people confuse it with.
 
 ![One picture open: its details on the left, the technique that carries it on the right](docs/picture.png)
 
-**It asks, you point.** You don't have to know ninety names. It asks what the picture made you do, then what it did that with, and a few techniques are left to choose from. At the end you name the thing that does the work, like "the one lit window among thirty-nine dark ones".
-
-**It squints for you.** Press `S` and the picture turns into a few big blocks. What is left is usually what carries it.
-
-**The field guide fills up.** Ninety drawings, faint until a picture of yours uses them.
+**The field guide fills up.** Every technique has a drawing, faint until a picture of yours uses it.
 
 ![The field guide: a drawing for each technique, grouped by the question it asks](docs/guide.png)
+
+These are all ninety. Red asks what is different, green what belongs together, blue where to look next, and purple what it means beyond what you see.
+
+![Ninety small drawings of the same speckled egg: lit from one side, repeated, pointed at, cracked, dressed up as a balloon](docs/techniques.png)
 
 **It keeps the path of a brief.** What the brief asks people to do, the techniques you chose and why, your own pictures behind each one, and what you dropped.
 
@@ -46,7 +50,11 @@ To see the samples without touching your own library, run `npm run demo`. It kee
 
 **It takes pictures from anywhere.** Drop them on the page, paste them, choose a whole folder, or give it a link. Pinterest pins and most websites work. Videos too.
 
-<img src="docs/phone.png" alt="Eyebright on a phone: the libraries, one library, and one picture with its technique">
+![The drawer for saving: drop a picture, choose files or a folder, paste a link, and say where it goes](docs/save.png)
+
+**It fits a phone.** [Another device](#make-it-your-own) says how to open it there.
+
+![Eyebright on four phones, each in another color: the libraries, one library, one picture with its technique, and the field guide](docs/phone.png)
 
 **It comes in four colors.** Meadow, Lime, Mallow and Flax. Choose one in Settings.
 

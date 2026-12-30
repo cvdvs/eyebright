@@ -59,6 +59,8 @@ Small round objects: a dark outline, a light fill, a touch of shade, one color. 
 
 The twelve signs of the taxonomy are white on a small badge, in the color of their question. They are in [web/js/sprites.js](../web/js/sprites.js), next to the ninety drawings.
 
+![All ninety technique drawings, in the colors of their questions](techniques.png)
+
 ## Pictures as windows
 
 A library's window shows its newest pictures in four tones of the library's own color, mixed with ordered dots. Point at it and the real picture comes through.

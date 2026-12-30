@@ -7,11 +7,11 @@ import { toRgb } from '../web/js/pixels.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// The colors of a theme, read from the stylesheet the app itself uses.
+// The colors of a theme, read from the stylesheet the app itself uses. `first` is the name of one of them.
 export function themeColors(name = 'meadow') {
   const css = fs.readFileSync(path.join(ROOT, 'web/css/tokens.css'), 'utf8');
   const block = css.slice(css.indexOf(`[data-theme='${name}']`));
-  return Object.fromEntries([...block.slice(0, block.indexOf('}')).matchAll(/--([\w-]+):\s*(#[0-9a-f]{3,6})/gi)].map((m) => [m[1], m[2]]));
+  return Object.fromEntries([...block.slice(0, block.indexOf('}')).matchAll(/--([\w-]+):\s*(#[0-9a-f]{3,6}|[a-z]+)/gi)].map((m) => [m[1], m[2]]));
 }
 
 const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });

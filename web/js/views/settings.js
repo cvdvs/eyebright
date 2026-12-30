@@ -7,14 +7,14 @@ import { bringSamples, part } from './parts.js';
 const KEYS = [['/', 'Search'], ['N', 'Save something'], ['← →', 'The picture before or after'], ['S', 'Squint, again to squint harder'], ['L', 'Label the next one'], ['C', 'Copy for Claude'], ['[ ]', 'Another library'], ['Esc', 'Back']];
 
 // Every [data-theme] block in tokens.css is a theme, so a new one shows up here by itself.
-const themes = () => [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).map((rule) => /\[data-theme=["']?([\w-]+)/.exec(rule.selectorText || '')?.[1]).filter(Boolean);
+const themes = () => [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).filter((rule) => rule.selectorText?.includes('[data-theme=')).map((rule) => ({ id: /theme=["']?([\w-]+)/.exec(rule.selectorText)[1], first: rule.style.getPropertyValue('--first').trim() || 'lilac' }));
 
 export async function settings({ refresh }) {
   const { home } = app, c = home.connector;
   // The page is drawn again after a choice, so the chosen button takes the keyboard back.
   const set = async (body) => { await api('PATCH', '/settings', body); await refresh(); document.querySelector(`.choice${body.theme ? '.theme' : ':not(.theme)'}[aria-pressed="true"]`)?.focus(); };
   const type = (id, name, text) => h('button.choice', { type: 'button', 'aria-pressed': String(home.settings.type === id), onclick: () => set({ type: id }) }, h('div', { class: `sample-${id}` }, h('b', name), h('p', text)));
-  const look = (id) => h('button.choice.theme', { type: 'button', 'data-theme': id, 'aria-pressed': String(home.settings.theme === id), onclick: () => set({ theme: id }) }, draw(spread(), 2), h('b', id[0].toUpperCase() + id.slice(1)));
+  const look = ({ id, first }) => h('button.choice.theme', { type: 'button', 'data-theme': id, 'aria-pressed': String(home.settings.theme === id), onclick: () => set({ theme: id }) }, draw(spread(first), 2), h('b', id[0].toUpperCase() + id.slice(1)));
   const left = [h('header.head', h('h2', 'How it looks')), h('div.choices.themes', themes().map(look)),
     part('Typeface', null, h('div.choices', type('pixel', 'Pixel', 'The face drawn for Eyebright, one square at a time.'), type('plain', 'Plain', 'Your computer’s own face, easier on tired eyes. Titles stay in pixels.'))),
     part('Keys', null, h('dl.keys', KEYS.map(([k, what]) => h('div', h('dt', k), h('dd', what)))))];

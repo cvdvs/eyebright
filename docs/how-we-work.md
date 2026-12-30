@@ -10,6 +10,8 @@ Save a picture when it stops you, before you know why. Twenty pictures you keep 
 - One collection for each project. That is your mood board.
 - If you know what you like in it, write it in the note, in your own words. "The way the red sits in the corner" is a good note.
 
+![The drawer for saving: drop a picture, choose files or a folder, paste a link, and say where it goes](save.png)
+
 ## 2. Ask what it does
 
 <img src="../samples/one-window.png" width="180" align="right" alt="A block of flats at night. Forty windows, and one of them is lit.">
@@ -68,6 +70,8 @@ A brief is a list of wishes. Under it there is usually one thing it needs people
 3. **What did we drop, and why?** Isolation in void. An empty sky is beautiful, and it says that nobody came.
 4. **Which of our own pictures already do it?** One window still lit. Candle and jug.
 5. **Then design,** and say which picture is behind which decision. A dark square, one stall lit from inside, everybody turned toward it. The date sits where the light ends.
+
+![The same brief in Eyebright: what it asks, the references, and the reasons](brief.png)
 
 Write down what you dropped too. When somebody asks why you didn't just do the other thing, the answer is there.
 

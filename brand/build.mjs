@@ -1,11 +1,11 @@
-// Draws the app's icons, the two sheets and the card in docs/: `node brand/build.mjs`.
+// Draws the app's icons and, in docs/, the header, the sheets and the card: `node brand/build.mjs`.
 import fs from 'node:fs';
 import { egg, linnet, mark } from '../web/js/art.js';
 import { ICONS, iconPix } from '../web/js/icons.js';
 import { Pix } from '../web/js/pixels.js';
 import { plate } from '../web/js/scenes.js';
 import { MARKS, OP_COLORS, markPix, sprite } from '../web/js/sprites.js';
-import { png } from './png.mjs';
+import { png, themeColors } from './png.mjs';
 import { write } from './type/draw.mjs';
 
 const out = (file, pix, scale) => fs.writeFileSync(new URL(`../${file}`, import.meta.url), png(pix, { scale, names: { c: 'ink' } }));
@@ -58,6 +58,28 @@ out('docs/icons.png', signs, 5);
   band(p, 'Paper, ink and yellow', r, 260, w);
   ['ink', 'dusk', 'stone', 'sand', 'paper', 'white', 'desk', 'eye'].forEach((c, i) => p.pill(r + 8 + i * 18, 286, 15, 28, 'ink').rect(r + 9 + i * 18, 287, 13, 26, c));
   out('docs/brand.png', p, 3);
+}
+
+// ---------- the ninety techniques, in the order of the four questions ----------
+{
+  const { techniques } = JSON.parse(fs.readFileSync(new URL('../taxonomy/taxonomy.json', import.meta.url), 'utf8'));
+  const order = Object.keys(OP_COLORS), op = (t) => t.paths[0].split('/')[0], all = [...techniques].sort((a, b) => order.indexOf(op(a)) - order.indexOf(op(b)));
+  const cols = 15, step = 38, p = screen(cols * step + 28, Math.ceil(all.length / cols) * step + 28);
+  all.forEach((t, i) => drawing(p, t.id, op(t), 17 + (i % cols) * step, 17 + Math.floor(i / cols) * step));
+  out('docs/techniques.png', p, 4);
+}
+
+// ---------- the top of the README: a plant for each theme, in that theme's colors ----------
+{
+  const w = 480, h = 134, pane = 72, r = w - 10, p = screen(w, h);
+  ['meadow', 'lime', 'mallow', 'flax'].forEach((name, i) => {
+    const c = themeColors(name), x = r - (4 - i) * pane;
+    p.put(as(plate(pane - 1, h - 20), { ...c, lilac: c[c.first], 'lilac-deep': c[`${c.first}-deep`] }), x + 1, 10).rect(x, 10, 1, h - 20, 'ink');
+  });
+  for (const [a, b] of [[4, 0], [2, 1], [1, 2]]) p.rect(r - a, 10 + b, a, 1, 'ink').rect(r - a, h - 11 - b, a, 1, 'ink'); // the frame's corners stay cut
+  write(p, 'Eyebright', 22, 62, 'ink', { k: 2, bold: true });
+  write(p, 'Save a picture.', 23, 84, 'ink'); write(p, 'Find out how it works.', 23, 99, 'ink');
+  out('docs/header.png', p, 5);
 }
 
 // ---------- the picture people see when the link is shared ----------

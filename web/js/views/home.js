@@ -27,9 +27,9 @@ export async function home({ refresh }) {
   async function hang() {
     for (const { l, tone, view } of windows) {
       const w = view.clientWidth, tall = view.clientHeight, n = Math.max(1, Math.min(l.covers.length, Math.round(w / 340))), each = Math.ceil(w / n); if (!w || !tall) continue;
-      const t = theme(), tones = [t.ink, t[`${tone}-deep`], t[tone], t.white];
+      const t = theme(), tones = [t.ink, t[`${tone}-deep`], t[tone], t.white], dot = tall < 300 ? 2 : 3; // the plant needs finer dots in a low window
       const hung = await Promise.all(l.covers.slice(0, n).map(async (id) => { const src = `/thumbs/${id}.jpg`; try { return h('span.pane', dither(await image(src), each, tall, tones), h('img', { src, alt: '' })); } catch { return null; } }));
-      view.replaceChildren(...(hung.some(Boolean) ? hung.filter(Boolean) : [h('span.pane', dither(paint(plate(Math.round(w / 3), Math.round(tall / 3))), w, tall, tones))]));
+      view.replaceChildren(...(hung.some(Boolean) ? hung.filter(Boolean) : [h('span.pane', dither(paint(plate(Math.round(w / dot), Math.round(tall / dot))), w, tall, tones, dot))]));
     }
   }
   let size = '', soon;
