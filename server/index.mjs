@@ -179,7 +179,12 @@ export const server = http.createServer(async (req, res) => {
     if (stored) return sendFile(req, res, path.join(STORED[stored[1]], stored[2]), { 'Cache-Control': 'private, max-age=31536000, immutable', 'Content-Security-Policy': "sandbox; default-src 'none'; style-src 'unsafe-inline'" });
     const file = path.join(WEB, path.normalize(decodeURIComponent(url.pathname)));
     if (!file.startsWith(WEB + path.sep)) return sendJson(req, res, { error: 'Not found' }, 404);
-    sendFile(req, res, url.pathname === '/' ? path.join(WEB, 'index.html') : file, { 'Cache-Control': 'no-cache', 'Content-Security-Policy': PAGE_POLICY });
+    const headers = { 'Cache-Control': 'no-cache', 'Content-Security-Policy': PAGE_POLICY };
+    if (url.pathname !== '/') return sendFile(req, res, file, headers);
+    // The page arrives in the colors and typeface you chose, so it never starts in the wrong ones.
+    const chosen = ['theme', 'type'].map((k) => `data-${k}="${setting(k, '').replace(/[^\w-]/g, '')}"`).join(' ');
+    res.writeHead(200, { 'Content-Type': TYPES.html, ...headers });
+    res.end(fs.readFileSync(path.join(WEB, 'index.html'), 'utf8').replace('<html ', `<html ${chosen} `));
   } catch (err) {
     const theirs = [p.Refused, SyntaxError, URIError].some((kind) => err instanceof kind);
     if (!theirs) console.error(err);

@@ -18,6 +18,8 @@ Every page is one spread with three columns. Left says what it is, the middle sh
 
 All of them are in [web/css/tokens.css](../web/css/tokens.css). Pale tints are for areas, the deep ones are for the part that does the work.
 
+These are Meadow's, the first theme.
+
 | | Pale | Deep | Means |
 |---|---|---|---|
 | Rose | `#f3c9c4` | `#cd6470` | Differentiate |
@@ -28,7 +30,20 @@ All of them are in [web/css/tokens.css](../web/css/tokens.css). Pale tints are f
 
 Text is ink (`#26352f`) or dusk (`#495b51`) on paper (`#f5efe0`), sand, or one of the pale tints. Your pictures bring the rest of the color, so the frame around them stays quiet.
 
-A theme is a copy of the list in `tokens.css` with other values and another name: `[data-theme='yours']`.
+### Themes
+
+![The first page in Meadow, Lime, Mallow and Flax](themes.png)
+
+| | The page | What is chosen | The first library |
+|---|---|---|---|
+| Meadow | cream paper on mauve, green ink | butter yellow | lilac |
+| Lime | the pale green of an old screen, bottle green ink | one neon | green |
+| Mallow | pastel pink, plum ink | lemon | pink |
+| Flax | pale blue, olive ink | apricot | blue |
+
+The four questions keep their hue in every theme: rose, green, blue, purple. They only shift enough to stand out from the page around them. Each theme is named after a plant, and flax is the one the linnet is named after.
+
+A theme is a copy of the list in `tokens.css` with other values and another name: `[data-theme='yours']`. Settings finds it there and draws its button in its own colors. `npm test` checks that no color is missing and that every text can be read.
 
 ## Typeface
 

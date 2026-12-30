@@ -2,6 +2,7 @@
 import { app, load } from './api.js';
 import { bird, go, h, icon, tool } from './dom.js';
 import { catchUp } from './darkroom.js';
+import { dropThemeColors, theme } from './pixels.js';
 import { closeDrawer, drawerOpen, openDrawer, takeDrops } from './save.js';
 import { home } from './views/home.js';
 import { library } from './views/library.js';
@@ -23,13 +24,20 @@ export function where() {
 }
 const myLibrary = () => localStorage.getItem('library') || app.home.libraries.find((l) => !l.sample)?.id;
 
+// The colors and the typeface from Settings. Drawings on canvas look their colors up again.
+function dress({ theme: name, type }) {
+  const root = document.documentElement.dataset;
+  root.type = type;
+  if (root.theme !== name) { root.theme = name; dropThemeColors(); }
+  document.querySelector('meta[name="theme-color"]').content = theme().desk;
+}
+
 async function render() {
   const mine = ++turn, at = where();
   try {
     await load();
     if (at.name === 'library' && !at.id) { const id = myLibrary(); at.id = app.home.libraries.some((l) => l.id === id) ? id : app.home.libraries[0].id; }
-    document.documentElement.dataset.theme = app.home.settings.theme;
-    document.documentElement.dataset.type = app.home.settings.type;
+    dress(app.home.settings);
     const next = await (VIEWS[at.name] || home)({ ...at, refresh: render });
     if (mine !== turn) return next.done?.();
     if (at.name === 'library' && at.id !== 'all') localStorage.setItem('library', at.id);

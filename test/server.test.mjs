@@ -127,6 +127,13 @@ test('requests from other websites are refused', async () => {
   assert.equal(await raw({ Origin: at }), 200);
 });
 
+test('the page arrives in the chosen theme', async () => {
+  const page = async (theme) => { await api('PATCH', '/settings', { theme }); return (await fetch(at)).text(); };
+  assert.match(await page('flax'), /<html data-theme="flax"/);
+  assert.match(await page('"><script>x'), /<html data-theme="scriptx"/);
+  await page('meadow');
+});
+
 test('nothing outside the web folder is served', async () => {
   const raw = (p) => new Promise((ok) => http.request({ host: '127.0.0.1', port: server.address().port, path: p }, (r) => { let t = ''; r.on('data', (d) => { t += d; }).on('end', () => ok([r.statusCode, t])); }).end());
   for (const p of ['/../package.json', '/%2e%2e/package.json', '/..%2fpackage.json', '/media/../library.db', '/media/%2e%2e%2flibrary.db']) assert.equal((await raw(p))[0], 404, p);

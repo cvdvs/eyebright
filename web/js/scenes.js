@@ -2,6 +2,7 @@
 // It grows to any size you ask for.
 import { Pix, bayer } from './pixels.js';
 import { egg, flower, linnet } from './art.js';
+import { OP_COLORS } from './sprites.js';
 
 // A toothed leaf, the way the real plant has them. dir: 1 right, -1 left.
 function leaf(p, x, y, len, dir, droop = 0.18) {
@@ -49,5 +50,19 @@ export function plate(w, h) {
   linnet(p, Math.round(sway(perch) + reach * 0.42), Math.round(perch - reach * 0.36 - 13), { flip: true });
   nest(p, cx - w * 0.22, ground + h * 0.035, Math.min(w * 0.42, 56));
   for (let i = 0; i < w; i += 3) { const n = Math.sin(i * 12.9) * 0.5 + 0.5, x = i + n * 2; p.line(x, h, x + (n - 0.5) * 7, h - 4 - n * h * 0.045, n > 0.6 ? 'ink' : n > 0.3 ? 'leaf-deep' : 'dusk'); }
+  return p;
+}
+
+// The app in miniature, 60 by 42, for choosing its colors.
+export function spread() {
+  const p = new Pix(60, 42, 'desk');
+  p.shade((x, y) => (x > 5 && x < 59 && y > 5 && y < 41 ? 0.5 : 0), 'stone').pill(2, 2, 55, 37, 'ink', 2).rect(4, 4, 51, 33, 'paper');
+  p.rect(4, 4, 51, 5, 'sand').rect(4, 4, 9, 5, 'paper').rect(6, 6, 5, 1, 'ink').rect(15, 6, 5, 1, 'dusk').rect(22, 6, 4, 1, 'dusk').rect(4, 9, 51, 1, 'ink');
+  p.rect(6, 12, 9, 2, 'ink').rect(5, 16, 12, 4, 'eye').rect(6, 18, 6, 1, 'ink');
+  for (const [y, w] of [[22, 8], [25, 5], [28, 7], [31, 4]]) p.rect(6, y, w, 1, 'dusk');
+  p.rect(18, 10, 1, 27, 'stone').rect(19, 10, 20, 27, 'white').rect(39, 10, 1, 27, 'stone');
+  p.rect(28, 24, 2, 13, 'leaf-deep').poly([[29, 34], [23, 29], [24, 34]], 'leaf-deep').poly([[29, 32], [35, 28], [34, 32]], 'leaf-deep');
+  flower(p, 28.5, 19, 7);
+  Object.values(OP_COLORS).forEach(({ hot, pale }, i) => { const y = 10 + i * 7; p.rect(40, y, 15, i < 3 ? 7 : 6, pale).pill(42, y + 1, 4, 4, hot).rect(48, y + 2, 5, 1, 'ink'); });
   return p;
 }

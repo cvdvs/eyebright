@@ -48,6 +48,10 @@ To see the samples without touching your own library, run `npm run demo`. It kee
 
 <img src="docs/phone.png" alt="Eyebright on a phone: the libraries, one library, and one picture with its technique">
 
+**It comes in four colors.** Meadow, Lime, Mallow and Flax. Choose one in Settings.
+
+![The first page in four themes: Meadow in lilac and green, Lime, Mallow in pink, and Flax in blue](docs/themes.png)
+
 ## With Claude
 
 Settings gives you one line to paste, and then Claude can see your library. It can label pictures by the same rules as you, find the references that do what a brief needs, and say which one is behind each decision. Press `C` on a picture, a collection or a library to copy it for a chat.
@@ -64,7 +68,7 @@ The app answers only to this computer, and other websites open in your browser c
 
 ## Make it your own
 
-- **Colors:** all of them are in [web/css/tokens.css](web/css/tokens.css), and every panel, icon and drawing takes its color from there.
+- **Colors:** all of them are in [web/css/tokens.css](web/css/tokens.css), and every panel, icon and drawing takes its color from there. Copy one of the four themes, give it a name and change the values. It shows up in Settings by itself, and `npm test` tells you if a text became hard to read.
 - **The taxonomy:** put your own `taxonomy.json` in your Eyebright folder and the app uses that one. Start from [ours](taxonomy/taxonomy.json).
 - **The drawings:** icons, techniques, samples and the typeface are all drawn in code. [docs/brand.md](docs/brand.md) says how they fit together.
 - **Another folder or port:** `EYEBRIGHT_HOME="/path/to/folder" PORT=5757 npm start`

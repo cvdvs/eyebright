@@ -214,9 +214,10 @@ a.window img { opacity: 0; transition: opacity 0.24s steps(3); } a.window:hover 
 .here { padding: 12px 16px; border-bottom: 1px solid var(--stone); background: var(--paper); } .here .edit { font: 700 16px/20px var(--pixel); }
 .asking { display: grid; gap: 18px; padding: 18px 16px 32px; justify-items: start; } .asking > * { width: 100%; } .asking > .key, .asking > .back { width: auto; }
 .back { display: flex; align-items: center; gap: 8px; color: var(--dusk); } .back:hover { color: var(--ink); }
-.choices { display: grid; gap: 12px; } .settings .choices { padding: 18px 16px; }
+.choices { display: grid; gap: 12px; } .settings .choices { padding: 18px 16px; } .settings .part > .choices { padding: 0 16px; }
 .choice { --edge: var(--ink); --in: inset -2px -2px var(--sand); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; margin: 0 2px; background: var(--white); width: calc(100% - 4px); } .choice > div:only-child { grid-column: 1 / -1; }
 .choice:hover { background: var(--pale, var(--sand)); --in: inset -2px -2px var(--hot, var(--stone)); } .choice[aria-pressed='true'] { background: var(--pale, var(--eye)); --in: inset 0 0 0 2px var(--hot, var(--eye-deep)); }
+.themes { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); } .theme { grid-template-columns: 1fr; justify-items: center; gap: 6px; padding: 8px 6px; color: var(--ink); }
 .choice p { color: var(--dusk); } .choice mark { background: var(--eye); color: inherit; }
 .picked { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; } .picked h2 { font-size: 32px; line-height: 32px; font-weight: 700; margin-bottom: 6px; }
 

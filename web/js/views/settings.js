@@ -1,14 +1,22 @@
-// Settings: how it reads, how Claude gets in, and where your files are.
+// Settings: how it looks, how Claude gets in, and where your files are.
 import { api, app, post } from '../api.js';
-import { appMark, ask, copy, h, key, plural, toast } from '../dom.js';
+import { appMark, ask, copy, draw, h, key, plural, toast } from '../dom.js';
+import { spread } from '../scenes.js';
 import { bringSamples, part } from './parts.js';
 
 const KEYS = [['/', 'Search'], ['N', 'Save something'], ['← →', 'The picture before or after'], ['S', 'Squint, again to squint harder'], ['L', 'Label the next one'], ['C', 'Copy for Claude'], ['[ ]', 'Another library'], ['Esc', 'Back']];
 
+// Every [data-theme] block in tokens.css is a theme, so a new one shows up here by itself.
+const themes = () => [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).map((rule) => /\[data-theme=["']?([\w-]+)/.exec(rule.selectorText || '')?.[1]).filter(Boolean);
+
 export async function settings({ refresh }) {
-  const { home } = app, c = home.connector, set = async (body) => { await api('PATCH', '/settings', body); refresh(); };
+  const { home } = app, c = home.connector;
+  // The page is drawn again after a choice, so the chosen button takes the keyboard back.
+  const set = async (body) => { await api('PATCH', '/settings', body); await refresh(); document.querySelector(`.choice${body.theme ? '.theme' : ':not(.theme)'}[aria-pressed="true"]`)?.focus(); };
   const type = (id, name, text) => h('button.choice', { type: 'button', 'aria-pressed': String(home.settings.type === id), onclick: () => set({ type: id }) }, h('div', { class: `sample-${id}` }, h('b', name), h('p', text)));
-  const left = [h('header.head', h('h2', 'How it reads')), h('div.choices', type('pixel', 'Pixel', 'The face drawn for Eyebright, one square at a time.'), type('plain', 'Plain', 'Your computer’s own face, easier on tired eyes. Titles stay in pixels.')),
+  const look = (id) => h('button.choice.theme', { type: 'button', 'data-theme': id, 'aria-pressed': String(home.settings.theme === id), onclick: () => set({ theme: id }) }, draw(spread(), 2), h('b', id[0].toUpperCase() + id.slice(1)));
+  const left = [h('header.head', h('h2', 'How it looks')), h('div.choices.themes', themes().map(look)),
+    part('Typeface', null, h('div.choices', type('pixel', 'Pixel', 'The face drawn for Eyebright, one square at a time.'), type('plain', 'Plain', 'Your computer’s own face, easier on tired eyes. Titles stay in pixels.'))),
     part('Keys', null, h('dl.keys', KEYS.map(([k, what]) => h('div', h('dt', k), h('dd', what)))))];
 
   // --env takes everything up to the next option, so it can't stand right before the name.
@@ -28,5 +36,5 @@ export async function settings({ refresh }) {
     home.trash > 0 && part('Trash', null, h('div.read', h('p', `${plural(home.trash, 'picture')} in the trash.`), key('Empty the trash', async () => { if (await ask({ title: `Delete ${plural(home.trash, 'picture')} for good?`, text: "The files are deleted too. This can't be undone.", yes: 'Empty the trash' })) { await post('/trash/empty'); refresh(); } }, { icon: 'trash' }))),
     home.settings.x_links === 'yes' && part('Links to X', null, h('div.read', h('p', 'Eyebright asks FxTwitter for posts on X.'), key('Stop doing that', () => set({ x_links: 'no' })))),
     h('div.about', appMark(2), h('p', h('b', `Eyebright ${home.version}`), h('br'), `Taxonomy ${home.taxonomy}, by GoodGlyph Studio, CC BY 4.0. The app is MIT.`))];
-  return { name: 'settings', key: 'settings', title: 'Settings', columns: [left, middle, right], panes: ['Reading', 'Claude', 'Files'] };
+  return { name: 'settings', key: 'settings', title: 'Settings', columns: [left, middle, right], panes: ['Looks', 'Claude', 'Files'] };
 }

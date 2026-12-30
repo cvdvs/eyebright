@@ -22,6 +22,7 @@
   --sky-deep: #3f88a2;
   --lilac: #d9c8ec;
   --lilac-deep: #8967b6;
+  --first: lilac; /* which of the four your first library wears; the others follow */
 
   /* the flower's yellow eye: what is chosen, and the main button */
   --eye: #f4d46c;
@@ -33,4 +34,94 @@
   --speckle: #a3614b;
   --warm: #ee9f70;
   --cool: #78b0cb;
+}
+
+/* Lime: the pale green of an old screen, with one neon for what is chosen. */
+[data-theme='lime'] {
+  --ink: #14291f;
+  --dusk: #3c5838;
+  --paper: #f1f8da;
+  --sand: #dfeebb;
+  --stone: #a8bf80;
+  --white: #fcfff1;
+  --desk: #cdeb88;
+
+  --rose: #fbcad3;
+  --rose-deep: #d4506f;
+  --leaf: #aee3bd;
+  --leaf-deep: #2e8a5b;
+  --sky: #b6e2f0;
+  --sky-deep: #23809f;
+  --lilac: #dccef7;
+  --lilac-deep: #8760c9;
+  --first: leaf;
+
+  --eye: #c5f52c;
+  --eye-deep: #7fae12;
+
+  --egg: #dcf1e8;
+  --egg-shade: #9fcdbc;
+  --speckle: #a3614b;
+  --warm: #f39c62;
+  --cool: #6fb2d2;
+}
+
+/* Mallow: pastel pink paper, plum ink and a lemon eye. */
+[data-theme='mallow'] {
+  --ink: #3a1f2e;
+  --dusk: #6b4659;
+  --paper: #fdf0f0;
+  --sand: #f7dce1;
+  --stone: #d2a7b2;
+  --white: #fffbfa;
+  --desk: #f5c8d6;
+
+  --rose: #ffc3d3;
+  --rose-deep: #d64f7f;
+  --leaf: #cfe4b2;
+  --leaf-deep: #5f8c4a;
+  --sky: #bfe0ef;
+  --sky-deep: #38829f;
+  --lilac: #ddccf5;
+  --lilac-deep: #8a60c2;
+  --first: rose;
+
+  --eye: #f8e86f;
+  --eye-deep: #cfa324;
+
+  --egg: #d9ebe8;
+  --egg-shade: #a5c8c6;
+  --speckle: #a3594b;
+  --warm: #f49d76;
+  --cool: #7fb4d0;
+}
+
+/* Flax: pale blue, olive ink and an apricot eye. The linnet is named after flax. */
+[data-theme='flax'] {
+  --ink: #2f3019;
+  --dusk: #4c5642;
+  --paper: #ecfafa;
+  --sand: #d3e9eb;
+  --stone: #90b4b8;
+  --white: #fafffe;
+  --desk: #b3d6dc;
+
+  --rose: #f7c8d0;
+  --rose-deep: #c9566c;
+  --leaf: #cfe1a6;
+  --leaf-deep: #6b8b3c;
+  --sky: #a9cef4;
+  --sky-deep: #3070b4;
+  --lilac: #d6cdf4;
+  --lilac-deep: #7f63bb;
+  --first: sky;
+
+  --eye: #ffcf97;
+  --eye-deep: #d58a3f;
+
+  --egg: #d6eee9;
+  --egg-shade: #97c4c1;
+  --speckle: #9c5f43;
+  --warm: #ef9d6c;
+  --cool: #6aa9d6;
 }

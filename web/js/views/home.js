@@ -11,9 +11,10 @@ const TONES = ['lilac', 'leaf', 'rose', 'sky', 'eye'];
 
 export async function home({ refresh }) {
   const { libraries, recent, sample } = app.home, mine = libraries.filter((l) => !l.sample), empty = !mine.some((l) => l.count);
-  const windows = [];
+  // A library keeps its place in the row of colors, and the theme says which one starts.
+  const windows = [], first = Math.max(0, TONES.indexOf(getComputedStyle(document.documentElement).getPropertyValue('--first').trim()));
   const shelf = (l) => {
-    const tone = TONES[(l.position - 1) % TONES.length], view = h('a.window', { href: `#/library/${l.id}`, 'aria-label': `Open ${l.name}` });
+    const tone = TONES[(first + l.position - 1) % TONES.length], view = h('a.window', { href: `#/library/${l.id}`, 'aria-label': `Open ${l.name}` });
     windows.push({ l, tone, view });
     return h('article.shelf', { 'data-tone': tone },
       h('header', h('a', { href: `#/library/${l.id}` }, h('h2', l.name)),
