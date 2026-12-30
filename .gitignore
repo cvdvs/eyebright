@@ -1,0 +1,9 @@
+# Private notes for the people who work on this
+CLAUDE.md
+memory.md
+
+# The demo's own library
+.demo/
+
+.DS_Store
+node_modules/

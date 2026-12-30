@@ -1,0 +1,36 @@
+/* Eyebright's colors, sizes and faces. A theme is this list and nothing else:
+   every panel, icon and drawing takes its color from here. */
+@font-face { font-family: Eyebright; src: url('../fonts/eyebright-regular.woff2') format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: Eyebright; src: url('../fonts/eyebright-bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
+
+:root, [data-theme='meadow'] {
+  /* the page */
+  --ink: #26352f;
+  --dusk: #495b51;
+  --paper: #f5efe0;
+  --sand: #e5ddc7;
+  --stone: #bdb69e;
+  --white: #fffdf6;
+  --desk: #d9c1d1;
+
+  /* the four operations: a pale tint for areas, a deep one for the part that does the work */
+  --rose: #f3c9c4;
+  --rose-deep: #cd6470;
+  --leaf: #cbdba6;
+  --leaf-deep: #6b8f4c;
+  --sky: #b9dde3;
+  --sky-deep: #3f88a2;
+  --lilac: #d9c8ec;
+  --lilac-deep: #8967b6;
+
+  /* the flower's yellow eye: what is chosen, and the main button */
+  --eye: #f4d46c;
+  --eye-deep: #cf972b;
+
+  /* the linnet's egg, and two colors for drawings about color */
+  --egg: #d3e8e1;
+  --egg-shade: #9fc6c0;
+  --speckle: #a3614b;
+  --warm: #ee9f70;
+  --cool: #78b0cb;
+}

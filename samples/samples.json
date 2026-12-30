@@ -1,0 +1,739 @@
+{
+ "pictures": [
+  {
+   "file": "one-window.png",
+   "title": "One window still lit",
+   "description": "A block of flats at night, forty windows, and one of them lit. A cat sits on the sill.",
+   "tags": [
+    "night",
+    "windows",
+    "cat",
+    "blue"
+   ],
+   "collection": "After dark",
+   "width": 636,
+   "height": 900,
+   "techniques": [
+    {
+     "id": "pop-out",
+     "carrier": "the one lit window among thirty-nine dark ones",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "full",
+    "lighting": "night"
+   }
+  },
+  {
+   "file": "the-gardener.png",
+   "title": "The gardener",
+   "description": "A dahlia as tall as a house. Somebody in blue waters it, and has brought a ladder.",
+   "tags": [
+    "flower",
+    "garden",
+    "pink"
+   ],
+   "collection": "Out of doors",
+   "width": 636,
+   "height": 900,
+   "techniques": [
+    {
+     "id": "scale-disparity",
+     "carrier": "the gardener, shorter than one leaf of the flower",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "low",
+    "framing": "wide",
+    "lighting": "soft"
+   }
+  },
+  {
+   "file": "night-train.png",
+   "title": "Night train",
+   "description": "A travel poster: a red train coming out of the mountains under a crescent moon.",
+   "tags": [
+    "poster",
+    "train",
+    "night",
+    "red"
+   ],
+   "collection": "After dark",
+   "width": 636,
+   "height": 900,
+   "techniques": [
+    {
+     "id": "genre-quotation",
+     "carrier": "the railway poster of the 1930s: big sky, proud engine, capitals underneath",
+     "confidence": 0.85
+    }
+   ],
+   "look": {
+    "medium": "graphic-design",
+    "angle": "low",
+    "framing": "layout",
+    "lighting": "night"
+   }
+  },
+  {
+   "file": "cat-and-goldfish.png",
+   "title": "Cat and goldfish",
+   "description": "A black cat on a table, one paw lifted, next to a goldfish in a bowl.",
+   "tags": [
+    "cat",
+    "fish",
+    "yellow"
+   ],
+   "collection": "Animals",
+   "width": 640,
+   "height": 440,
+   "techniques": [],
+   "answer": {
+    "id": "body-vector",
+    "carrier": "the paw, stretched toward the bowl"
+   },
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "medium",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "teapot-house.png",
+   "title": "Somebody lives in the teapot",
+   "description": "A teapot with a door, two round windows and a tiled lid. Smoke comes out of the spout.",
+   "tags": [
+    "house",
+    "teapot",
+    "funny"
+   ],
+   "collection": null,
+   "width": 640,
+   "height": 640,
+   "techniques": [
+    {
+     "id": "fusion",
+     "carrier": "the teapot that is also a house",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "full",
+    "lighting": "soft"
+   }
+  },
+  {
+   "file": "candle-and-jug.png",
+   "title": "Candle and jug",
+   "description": "A candle, a fig and a jug on a table in a dark room.",
+   "tags": [
+    "still life",
+    "candle",
+    "dark"
+   ],
+   "collection": "After dark",
+   "width": 640,
+   "height": 640,
+   "techniques": [
+    {
+     "id": "chiaroscuro",
+     "carrier": "the jug, lit on the candle's side and lost in the dark on the other",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "painting",
+    "angle": "eye-level",
+    "framing": "medium",
+    "lighting": "low-key"
+   }
+  },
+  {
+   "file": "rain-on-the-square.png",
+   "title": "Rain on the square",
+   "description": "A paved square seen from above, in the rain, full of umbrellas.",
+   "tags": [
+    "rain",
+    "city",
+    "umbrella",
+    "gray"
+   ],
+   "collection": null,
+   "width": 640,
+   "height": 640,
+   "techniques": [],
+   "answer": {
+    "id": "saturation-accent",
+    "carrier": "the one red umbrella on a gray day"
+   },
+   "look": {
+    "medium": "illustration",
+    "angle": "overhead",
+    "framing": "all-over",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "who-ate-the-cake.png",
+   "title": "Who ate the cake",
+   "description": "Two panels. A cake, and a dog looking at it. Then crumbs, and the dog asleep.",
+   "tags": [
+    "dog",
+    "cake",
+    "comic",
+    "funny"
+   ],
+   "collection": "Animals",
+   "width": 640,
+   "height": 352,
+   "techniques": [
+    {
+     "id": "gutter-closure",
+     "carrier": "the gap between the whole cake and the crumbs",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "comic",
+    "angle": "eye-level",
+    "framing": "layout",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "road-to-the-tower.png",
+   "title": "The road to the tower",
+   "description": "A straight road runs through fields to a tower, with the sun going down behind it.",
+   "tags": [
+    "road",
+    "sunset",
+    "tower"
+   ],
+   "collection": "Out of doors",
+   "width": 636,
+   "height": 900,
+   "techniques": [
+    {
+     "id": "leading-lines",
+     "carrier": "the road, the furrows and the wires, all running to the tower",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "wide",
+    "lighting": "golden-hour"
+   }
+  },
+  {
+   "file": "good-morning-radio.png",
+   "title": "Good morning",
+   "description": "A green radio on a table, singing. Next to it, a cup of coffee.",
+   "tags": [
+    "radio",
+    "music",
+    "funny",
+    "green"
+   ],
+   "collection": null,
+   "width": 640,
+   "height": 400,
+   "techniques": [
+    {
+     "id": "anthropomorphism",
+     "carrier": "the radio that looks at you and sings",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "medium",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "saint-of-small-birds.png",
+   "title": "Saint of small birds",
+   "description": "A figure in a blue veil holding a linnet, on a gold ground.",
+   "tags": [
+    "icon",
+    "gold",
+    "bird",
+    "portrait"
+   ],
+   "collection": null,
+   "width": 636,
+   "height": 900,
+   "techniques": [
+    {
+     "id": "halo-framing",
+     "carrier": "the gold disc behind the head",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "painting",
+    "angle": "eye-level",
+    "framing": "medium",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "noodles.png",
+   "title": "Noodles",
+   "description": "The sign of a noodle shop at night, in the rain.",
+   "tags": [
+    "night",
+    "sign",
+    "rain",
+    "pink"
+   ],
+   "collection": "After dark",
+   "width": 640,
+   "height": 400,
+   "techniques": [],
+   "answer": {
+    "id": "glow",
+    "carrier": "the pink that leaks out of the letters into the dark"
+   },
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "medium",
+    "lighting": "neon"
+   }
+  },
+  {
+   "file": "garden-through-the-wall.png",
+   "title": "A garden through the wall",
+   "description": "A thick terracotta wall with an arch in it. Behind the arch, a path, cypresses and an orange tree.",
+   "tags": [
+    "garden",
+    "arch",
+    "wall",
+    "warm"
+   ],
+   "collection": "Out of doors",
+   "width": 636,
+   "height": 900,
+   "techniques": [
+    {
+     "id": "frame-within-frame",
+     "carrier": "the arch, which holds the garden like a picture",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "medium",
+    "lighting": "hard"
+   }
+  },
+  {
+   "file": "hop.png",
+   "title": "Hop",
+   "description": "One hare, five times, from one side of the meadow to the other.",
+   "tags": [
+    "hare",
+    "meadow",
+    "green"
+   ],
+   "collection": "Animals",
+   "width": 640,
+   "height": 336,
+   "techniques": [
+    {
+     "id": "temporal-synthesis",
+     "carrier": "the same hare at five moments of one jump",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "wide",
+    "lighting": "soft"
+   }
+  },
+  {
+   "file": "moon-over-nothing.png",
+   "title": "Moon over nothing",
+   "description": "A small moon over a calm sea. Most of the picture is sky.",
+   "tags": [
+    "night",
+    "sea",
+    "moon",
+    "quiet"
+   ],
+   "collection": "After dark",
+   "width": 640,
+   "height": 400,
+   "techniques": [
+    {
+     "id": "isolation-in-void",
+     "carrier": "the small moon, alone in a sky with nothing else in it",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "wide",
+    "lighting": "night"
+   }
+  },
+  {
+   "file": "somebody-was-just-here.png",
+   "title": "Somebody was just here",
+   "description": "An armchair under a lamp. An open book on the seat, slippers on the rug, a cup still steaming.",
+   "tags": [
+    "room",
+    "armchair",
+    "lamp",
+    "warm"
+   ],
+   "collection": "After dark",
+   "width": 640,
+   "height": 480,
+   "techniques": [
+    {
+     "id": "implied-presence",
+     "carrier": "the steam from the cup and the open book, with nobody in the chair",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "medium",
+    "lighting": "lamplight"
+   }
+  },
+  {
+   "file": "one-is-looking.png",
+   "title": "One of them is looking",
+   "description": "Twenty-five toadstools in rows. One has an eye.",
+   "tags": [
+    "pattern",
+    "mushrooms",
+    "red"
+   ],
+   "collection": null,
+   "width": 640,
+   "height": 640,
+   "techniques": [
+    {
+     "id": "pattern-break",
+     "carrier": "the one stem with an eye in it",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "flat",
+    "framing": "all-over",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "too-big-for-the-picture.png",
+   "title": "Too big for the picture",
+   "description": "An orange fish, larger than the frame it was given.",
+   "tags": [
+    "fish",
+    "orange",
+    "funny"
+   ],
+   "collection": "Animals",
+   "width": 640,
+   "height": 448,
+   "techniques": [
+    {
+     "id": "frame-break",
+     "carrier": "the tail, the fins and the head that cross the border",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "print",
+    "angle": "flat",
+    "framing": "full",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "cut-paper.png",
+   "title": "Cut paper",
+   "description": "Sheets of colored paper with leaves, a sun and a star cut out and laid on top.",
+   "tags": [
+    "collage",
+    "leaves",
+    "bright"
+   ],
+   "collection": null,
+   "width": 636,
+   "height": 900,
+   "techniques": [
+    {
+     "id": "color-blocking",
+     "carrier": "the five flat sheets of blue, yellow, pink, green and orange",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "collage",
+    "angle": "flat",
+    "framing": "layout",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "on-the-swing.png",
+   "title": "Somebody on the swing",
+   "description": "A big tree against the setting sun, and somebody on a swing.",
+   "tags": [
+    "tree",
+    "sunset",
+    "swing"
+   ],
+   "collection": "Out of doors",
+   "width": 640,
+   "height": 400,
+   "techniques": [
+    {
+     "id": "silhouette",
+     "carrier": "the tree and the swing, one dark shape against the sun",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "eye-level",
+    "framing": "wide",
+    "lighting": "backlit"
+   }
+  },
+  {
+   "file": "moth-no-12.png",
+   "title": "Moth no. 12",
+   "description": "An orange moth with blue eyes on its wings, pinned in a box.",
+   "tags": [
+    "moth",
+    "orange",
+    "specimen"
+   ],
+   "collection": "Animals",
+   "width": 640,
+   "height": 640,
+   "techniques": [],
+   "answer": {
+    "id": "symmetry",
+    "carrier": "the two halves, the same wing turned over"
+   },
+   "look": {
+    "medium": "drawing",
+    "angle": "overhead",
+    "framing": "full",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "two-colors.png",
+   "title": "Somebody or something",
+   "description": "Two colors. A vase, or two people nose to nose.",
+   "tags": [
+    "two colors",
+    "face",
+    "vase"
+   ],
+   "collection": null,
+   "width": 640,
+   "height": 640,
+   "techniques": [
+    {
+     "id": "figure-ground-reversal",
+     "carrier": "the gap between the two profiles, which is also a vase",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "graphic-design",
+    "angle": "flat",
+    "framing": "full",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "they-all-turn.png",
+   "title": "They all turn at once",
+   "description": "Starlings over the rooftops at the end of the day.",
+   "tags": [
+    "birds",
+    "evening",
+    "rooftops"
+   ],
+   "collection": "Animals",
+   "width": 640,
+   "height": 400,
+   "techniques": [
+    {
+     "id": "common-fate",
+     "carrier": "every bird leaning the same way",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "low",
+    "framing": "wide",
+    "lighting": "golden-hour"
+   }
+  },
+  {
+   "file": "where-it-is-buried.png",
+   "title": "Where it is buried",
+   "description": "A map of an island: a boat, a dotted path past some palms, and a red cross.",
+   "tags": [
+    "map",
+    "island",
+    "sea"
+   ],
+   "collection": null,
+   "width": 640,
+   "height": 440,
+   "techniques": [
+    {
+     "id": "connection",
+     "carrier": "the dotted line that ties the boat to the cross",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "diagram",
+    "angle": "overhead",
+    "framing": "layout",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "six-hats.png",
+   "title": "Six hats",
+   "description": "Six hats in two rows: a bobble hat, a top hat, a beret, one with ears, a wizard's and a straw one.",
+   "tags": [
+    "hats",
+    "icons",
+    "set"
+   ],
+   "collection": null,
+   "width": 640,
+   "height": 448,
+   "techniques": [
+    {
+     "id": "similarity",
+     "carrier": "one line, one size and the same few colors for all six",
+     "confidence": 0.9
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "flat",
+    "framing": "layout",
+    "lighting": "flat"
+   }
+  },
+  {
+   "file": "mountains-early.png",
+   "title": "Mountains, early",
+   "description": "Mountains at daybreak, one behind the other, each a little paler. Pines in front.",
+   "tags": [
+    "mountains",
+    "blue",
+    "mist"
+   ],
+   "collection": "Out of doors",
+   "width": 640,
+   "height": 400,
+   "techniques": [
+    {
+     "id": "depth-layering",
+     "carrier": "the dark pines in front, then ridge after paler ridge",
+     "confidence": 0.9
+    },
+    {
+     "id": "tone-on-tone",
+     "carrier": "one blue, from nearly black to nearly white",
+     "confidence": 0.7
+    }
+   ],
+   "look": {
+    "medium": "illustration",
+    "angle": "high",
+    "framing": "wide",
+    "lighting": "soft"
+   }
+  },
+  {
+   "file": "three-pears.png",
+   "title": "Three pears",
+   "description": "Three pears on a gray table.",
+   "tags": [
+    "still life",
+    "fruit",
+    "quiet"
+   ],
+   "collection": null,
+   "width": 640,
+   "height": 416,
+   "techniques": [],
+   "plain": "Three pears, evenly lit, one next to the other. Nothing in it does more of the work than the rest.",
+   "look": {
+    "medium": "painting",
+    "angle": "eye-level",
+    "framing": "medium",
+    "lighting": "soft"
+   }
+  }
+ ],
+ "brief": {
+  "brief": "A poster for a small night market. People should feel that it is warm in there, even in January.",
+  "reading": "One thing has to be noticed before anything else: the warmth. So this is about difference.",
+  "paths": [
+   {
+    "technique": "pop-out",
+    "operation": "differentiate",
+    "domain": "feature",
+    "why": "One warm thing in a cold street says it without a word. The rest of the poster only has to stay dark and even.",
+    "refs": [
+     "one-window.png"
+    ]
+   },
+   {
+    "technique": "chiaroscuro",
+    "operation": "differentiate",
+    "domain": "feature",
+    "why": "If the light comes from the stall itself, it finds hands, food and faces first, and leaves out everything we have no room for.",
+    "refs": [
+     "candle-and-jug.png"
+    ]
+   }
+  ],
+  "considered": [
+   {
+    "technique": "isolation-in-void",
+    "why_not": "An empty sky is beautiful, and it says that nobody came."
+   }
+  ],
+  "outcome": "A dark square, one stall lit from inside, and everybody turned toward it. The date sits where the light ends."
+ }
+}

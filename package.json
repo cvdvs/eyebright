@@ -1,0 +1,17 @@
+{
+  "name": "eyebright",
+  "version": "0.1.0",
+  "description": "A reference library that shows you how pictures work. Runs on your own computer.",
+  "author": "Claudia Vaduvescu",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/start.mjs --open",
+    "demo": "node server/start.mjs --demo --open",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
