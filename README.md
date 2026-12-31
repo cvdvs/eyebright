@@ -104,4 +104,4 @@ The code, the drawings and the typeface are under the [MIT license](LICENSE).
 
 The taxonomy is the [Visual Technique Taxonomy](https://github.com/cvdvs/visual-technique-taxonomy) v1.6 by GoodGlyph Studio, under [CC BY 4.0](taxonomy/LICENSE). You can use it and change it. Say where it comes from, and say if you changed it.
 
-This is a personal project, shared as it is. It was made and tested on a Mac, in Chrome. Only opening HEIC and TIFF pictures needs a Mac, so Windows and Linux should work too. Take it apart and make it yours.
+This is a personal project, shared as it is. It was made on a Mac, in Chrome, and every change is tested on Windows and Linux too. Only opening HEIC and TIFF pictures needs a Mac. Take it apart and make it yours.
